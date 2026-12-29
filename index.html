@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Neon Rift Runner — a fast, glowing canvas arcade runner. Dodge barriers and drones, chain energy shards, grab power-ups and outrun the rift." />
+  <title>Neon Rift Runner</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1 class="logo">NEON<span>RIFT</span>RUNNER</h1>
+      <div class="topbar-actions">
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Sound (M)">🔊</button>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">⏸</button>
+      </div>
+    </header>
+
+    <section class="stage" id="stage">
+      <canvas id="game" width="480" height="720" aria-label="Neon Rift Runner game canvas"></canvas>
+
+      <div class="hud" aria-live="polite">
+        <div class="hud-box"><span class="hud-label">Score</span><strong id="hudScore">0</strong></div>
+        <div class="hud-box"><span class="hud-label">Distance</span><strong id="hudDistance">0 m</strong></div>
+        <div class="hud-box"><span class="hud-label">Combo</span><strong id="hudCombo">×1</strong></div>
+        <div class="hud-box"><span class="hud-label">Best</span><strong id="hudBest">0</strong></div>
+      </div>
+
+      <div id="powerBar" class="power-bar" hidden></div>
+      <div id="banner" class="banner" hidden></div>
+
+      <!-- Start menu -->
+      <div id="menu" class="overlay">
+        <p class="tagline">Three lanes. One rift. No brakes.</p>
+        <p class="howto">
+          Dodge the <b class="c-pink">barriers</b> and <b class="c-red">drones</b>, chain
+          <b class="c-cyan">energy shards</b> to raise your combo, and grab
+          <b class="c-gold">magnet</b>, <b class="c-green">shield</b> and
+          <b class="c-violet">slow-mo</b> power-ups. Jump low barriers — drones must be dodged.
+        </p>
+        <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+          <button type="button" class="diff-btn" data-difficulty="chill" role="radio" aria-checked="false">🌙 Chill</button>
+          <button type="button" class="diff-btn selected" data-difficulty="normal" role="radio" aria-checked="true">⚡ Normal</button>
+          <button type="button" class="diff-btn" data-difficulty="overdrive" role="radio" aria-checked="false">🔥 Overdrive</button>
+        </div>
+        <button id="startBtn" class="big-btn" type="button">▶ Start Run</button>
+        <p class="keys">
+          <kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> move &nbsp;·&nbsp;
+          <kbd>Space</kbd>/<kbd>↑</kbd> jump &nbsp;·&nbsp; <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>M</kbd> mute<br />
+          On mobile: swipe to move, swipe up or tap centre to jump.
+        </p>
+        <p class="best-line">High score: <strong id="menuBest">0</strong></p>
+      </div>
+
+      <!-- Pause -->
+      <div id="pauseOverlay" class="overlay" hidden>
+        <h2>Paused</h2>
+        <button id="resumeBtn" class="big-btn" type="button">▶ Resume</button>
+        <button id="quitBtn" class="ghost-btn" type="button">Back to menu</button>
+      </div>
+
+      <!-- Game over -->
+      <div id="gameOver" class="overlay" hidden>
+        <h2 class="gameover-title">Rift Closed</h2>
+        <p id="newBest" class="new-best" hidden>★ New high score! ★</p>
+        <dl class="stats">
+          <div><dt>Score</dt><dd id="finalScore">0</dd></div>
+          <div><dt>Distance</dt><dd id="finalDistance">0 m</dd></div>
+          <div><dt>Shards</dt><dd id="finalShards">0</dd></div>
+          <div><dt>Best combo</dt><dd id="finalCombo">×1</dd></div>
+          <div><dt>Level reached</dt><dd id="finalLevel">1</dd></div>
+          <div><dt>High score</dt><dd id="finalBest">0</dd></div>
+        </dl>
+        <button id="restartBtn" class="big-btn" type="button">↻ Run Again</button>
+        <button id="menuBtn" class="ghost-btn" type="button">Back to menu</button>
+      </div>
+
+      <!-- Mobile controls -->
+      <div class="touch-controls" aria-hidden="false">
+        <button id="touchLeft" type="button" aria-label="Move left">◀</button>
+        <button id="touchJump" type="button" aria-label="Jump">▲ Jump</button>
+        <button id="touchRight" type="button" aria-label="Move right">▶</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built with vanilla HTML, CSS &amp; JavaScript — no build step, no assets, synth sound only.
+    </footer>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
